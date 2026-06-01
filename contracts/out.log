@@ -1,0 +1,1500 @@
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/Users/taherkhasamwala/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling soroban-sdk v21.7.7
+error: 'testutils' feature is not supported on 'wasm' target
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/lib.rs:48:1
+   |
+48 | compile_error!("'testutils' feature is not supported on 'wasm' target");
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0463]: can't find crate for `std`
+ --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/mock_auth.rs:6:1
+  |
+6 | #[contract(crate_path = "crate")]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ can't find crate
+  |
+  = note: the `wasm32v1-none` target may not support the standard library
+  = note: this error originates in the attribute macro `contract` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0432]: unresolved import `internal::ContractInvocationEvent`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:465:5
+    |
+465 | use internal::ContractInvocationEvent;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `ContractInvocationEvent` in `env::internal`
+
+error[E0432]: unresolved imports `xdr::Limited`, `xdr::Limits`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:17:15
+   |
+17 |     use xdr::{Limited, Limits, WriteXdr};
+   |               ^^^^^^^  ^^^^^^ no `Limits` in `xdr`
+   |               |
+   |               no `Limited` in `xdr`
+
+error[E0432]: unresolved import `crate::env::internal::LedgerInfo`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:217:9
+    |
+217 | pub use crate::env::internal::LedgerInfo;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `LedgerInfo` in `env::internal`
+
+error[E0432]: unresolved import `crate::env::internal::budget`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:261:31
+    |
+261 |     use crate::env::internal::budget::CostTracker;
+    |                               ^^^^^^ could not find `budget` in `internal`
+
+error[E0432]: unresolved import `ctor`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/lib.rs:117:13
+    |
+117 |     pub use ::ctor;
+    |             ^^^^^^ no external crate `ctor`
+
+error[E0432]: unresolved import `arbitrary`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:173:9
+    |
+173 | pub use arbitrary;
+    |         ^^^^^^^^^ no external crate `arbitrary`
+    |
+help: consider importing this module instead
+    |
+173 | pub use crate::testutils::arbitrary;
+    |         ++++++++++++++++++
+
+error[E0432]: unresolved import `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:180:9
+    |
+180 | pub use std;
+    |         ^^^ no external crate `std`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:1216:9
+     |
+1216 |     use soroban_env_host::testutils::call_with_suppressed_panic_hook;
+     |         ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+     |
+help: there is a crate or module with a similar name
+     |
+1216 -     use soroban_env_host::testutils::call_with_suppressed_panic_hook;
+1216 +     use soroban_env_guest::testutils::call_with_suppressed_panic_hook;
+     |
+
+error[E0432]: unresolved import `arbitrary`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:196:9
+    |
+196 |     use arbitrary::Arbitrary;
+    |         ^^^^^^^^^ use of unresolved module or unlinked crate `arbitrary`
+    |
+    = help: if you wanted to use a crate named `arbitrary`, use `cargo add arbitrary` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:469:5
+    |
+469 | use std::{path::Path, rc::Rc};
+    |     ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `soroban_ledger_snapshot`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:467:5
+    |
+467 | use soroban_ledger_snapshot::LedgerSnapshot;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_ledger_snapshot`
+    |
+    = help: if you wanted to use a crate named `soroban_ledger_snapshot`, use `cargo add soroban_ledger_snapshot` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:327:9
+    |
+327 |     use std::string::String as RustString;
+    |         ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:328:9
+    |
+328 |     use std::vec::Vec as RustVec;
+    |         ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `arbitrary`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:314:9
+    |
+314 |     use arbitrary::{Arbitrary, Result as ArbitraryResult, Unstructured};
+    |         ^^^^^^^^^ use of unresolved module or unlinked crate `arbitrary`
+    |
+    = help: if you wanted to use a crate named `arbitrary`, use `cargo add arbitrary` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `arbitrary`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:693:9
+    |
+693 |     use arbitrary::Arbitrary;
+    |         ^^^^^^^^^ use of unresolved module or unlinked crate `arbitrary`
+    |
+    = help: if you wanted to use a crate named `arbitrary`, use `cargo add arbitrary` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+ --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:9:5
+  |
+9 | use std::rc::Rc;
+  |     ^^^ use of unresolved module or unlinked crate `std`
+  |
+  = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `arbitrary`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:765:9
+    |
+765 |     use arbitrary::Arbitrary;
+    |         ^^^^^^^^^ use of unresolved module or unlinked crate `arbitrary`
+    |
+    = help: if you wanted to use a crate named `arbitrary`, use `cargo add arbitrary` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `soroban_env_host`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:17:5
+   |
+17 | use soroban_env_host::TryIntoVal;
+   |     ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+   |
+help: there is a crate or module with a similar name
+   |
+17 - use soroban_env_host::TryIntoVal;
+17 + use soroban_env_guest::TryIntoVal;
+   |
+
+error[E0432]: unresolved import `soroban_ledger_snapshot`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:22:5
+   |
+22 | use soroban_ledger_snapshot::LedgerSnapshot;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_ledger_snapshot`
+   |
+   = help: if you wanted to use a crate named `soroban_ledger_snapshot`, use `cargo add soroban_ledger_snapshot` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `rand`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:394:9
+    |
+394 |     use rand::RngCore;
+    |         ^^^^ use of unresolved module or unlinked crate `rand`
+    |
+    = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/logs.rs:168:9
+    |
+168 |         std::println!("{}", self.all().join("\n"))
+    |         ^^^ use of unresolved module or unlinked crate `std`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/logs.rs:132:17
+    |
+132 |                 std::println!("{}", self.all().last().unwrap());
+    |                 ^^^ use of unresolved module or unlinked crate `std`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:26:48
+   |
+26 | #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+   |                                                ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:26:66
+   |
+26 | #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+   |                                                                  ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:63:48
+   |
+63 | #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+   |                                                ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:63:66
+   |
+63 | #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+   |                                                                  ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:95:39
+   |
+95 | #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+   |                                       ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:95:57
+   |
+95 | #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+   |                                                         ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:111:48
+    |
+111 | #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+    |                                                ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:111:66
+    |
+111 | #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+    |                                                                  ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:145:39
+    |
+145 | #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+    |                                       ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:145:57
+    |
+145 | #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+    |                                                         ^^^^^ use of unresolved module or unlinked crate `serde`
+
+error: cannot find macro `vec` in this scope
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/logs.rs:150:47
+    |
+150 |         let log_topics = ScVec(VecM::try_from(vec![ScVal::Symbol(log_sym)]).unwrap());
+    |                                               ^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+help: consider importing this macro through its public re-export
+    |
+4   + use crate::vec;
+    |
+
+error: cannot find macro `format` in this scope
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/logs.rs:160:26
+    |
+160 |                     Some(format!("{}", &e))
+    |                          ^^^^^^
+
+error: cannot find macro `thread_local` in this scope
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1398:1
+     |
+1398 | thread_local! {
+     | ^^^^^^^^^^^^
+     |
+     = note: `thread_local` is in scope, but it is an attribute: `#[thread_local]`
+
+error: cannot find macro `format` in this scope
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1467:29
+     |
+1467 |             .with_extension(format!("{file_number}.json"));
+     |                             ^^^^^^
+
+error: cannot find macro `eprintln` in this scope
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1470:9
+     |
+1470 |         eprintln!("Writing test snapshot file for test {test_name:?} to {p:?}.");
+     |         ^^^^^^^^
+
+error: cannot find macro `vec` in this scope
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:471:29
+    |
+471 |             let mut chars = vec![];
+    |                             ^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+help: consider importing this macro through its public re-export
+    |
+314 +     use crate::vec;
+    |
+
+error: cannot find attribute `serde` in this scope
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:27:3
+   |
+27 | #[serde(rename_all = "snake_case")]
+   |   ^^^^^
+
+error: cannot find attribute `serde` in this scope
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:64:3
+   |
+64 | #[serde(rename_all = "snake_case")]
+   |   ^^^^^
+
+error: cannot find attribute `serde` in this scope
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:96:3
+   |
+96 | #[serde(rename_all = "snake_case")]
+   |   ^^^^^
+
+error: cannot find attribute `serde` in this scope
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:112:3
+    |
+112 | #[serde(rename_all = "snake_case")]
+    |   ^^^^^
+
+error: cannot find attribute `serde` in this scope
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:146:3
+    |
+146 | #[serde(rename_all = "snake_case")]
+    |   ^^^^^
+
+error: cannot find macro `println` in this scope
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:358:13
+    |
+358 |             println!("{}", self.0);
+    |             ^^^^^^^
+
+error[E0433]: failed to resolve: could not find `storage` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:495:24
+    |
+495 |         impl internal::storage::SnapshotSource for EmptySnapshotSource {
+    |                        ^^^^^^^ could not find `storage` in `internal`
+
+error[E0433]: failed to resolve: could not find `storage` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:528:47
+    |
+528 |         recording_footprint: Rc<dyn internal::storage::SnapshotSource>,
+    |                                               ^^^^^^^ could not find `storage` in `internal`
+
+error[E0433]: failed to resolve: could not find `DiagnosticLevel` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:542:45
+    |
+542 |             .set_diagnostic_level(internal::DiagnosticLevel::Debug)
+    |                                             ^^^^^^^^^^^^^^^ could not find `DiagnosticLevel` in `internal`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:711:21
+    |
+711 |                     soroban_env_host::budget::AsBudget::as_budget(self.host()),
+    |                     ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+    |
+help: there is a crate or module with a similar name
+    |
+711 -                     soroban_env_host::budget::AsBudget::as_budget(self.host()),
+711 +                     soroban_env_guest::budget::AsBudget::as_budget(self.host()),
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:733:25
+    |
+733 |                         soroban_env_host::budget::AsBudget::as_budget(self.host()),
+    |                         ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+    |
+help: there is a crate or module with a similar name
+    |
+733 -                         soroban_env_host::budget::AsBudget::as_budget(self.host()),
+733 +                         soroban_env_guest::budget::AsBudget::as_budget(self.host()),
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1242:21
+     |
+1242 |                     soroban_env_host::budget::AsBudget::as_budget(self.host()),
+     |                     ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+     |
+help: there is a crate or module with a similar name
+     |
+1242 -                     soroban_env_host::budget::AsBudget::as_budget(self.host()),
+1242 +                     soroban_env_guest::budget::AsBudget::as_budget(self.host()),
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1339:22
+     |
+1339 |         let budget = soroban_env_host::budget::AsBudget::as_budget(&self.env_impl);
+     |                      ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+     |
+help: there is a crate or module with a similar name
+     |
+1339 -         let budget = soroban_env_host::budget::AsBudget::as_budget(&self.env_impl);
+1339 +         let budget = soroban_env_guest::budget::AsBudget::as_budget(&self.env_impl);
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1433:22
+     |
+1433 |         let thread = std::thread::current();
+     |                      ^^^ use of unresolved module or unlinked crate `std`
+     |
+     = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1461:22
+     |
+1461 |             .map(|p| std::path::Path::new(p).to_path_buf())
+     |                      ^^^ use of unresolved module or unlinked crate `std`
+     |
+     = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1464:19
+     |
+1464 |         let dir = std::path::Path::new("test_snapshots");
+     |                   ^^^ use of unresolved module or unlinked crate `std`
+     |
+     = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0407]: method `escalate_error_to_panic` is not a member of trait `internal::EnvBase`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1531:5
+     |
+1531 | /     fn escalate_error_to_panic(&self, e: Self::Error) -> ! {
+1532 | |         match e {}
+1533 | |     }
+     | |_____^ not a member of trait `internal::EnvBase`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:1257:44
+     |
+1257 |     pub fn fuzz_catch_panic<F, R>(f: F) -> std::thread::Result<R>
+     |                                            ^^^ use of unresolved module or unlinked crate `std`
+     |
+     = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:37:25
+   |
+37 |     pub fn read(r: impl std::io::Read) -> Result<Snapshot, std::io::Error> {
+   |                         ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:37:60
+   |
+37 |     pub fn read(r: impl std::io::Read) -> Result<Snapshot, std::io::Error> {
+   |                                                            ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:42:36
+   |
+42 |     pub fn read_file(p: impl AsRef<std::path::Path>) -> Result<Snapshot, std::io::Error> {
+   |                                    ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:42:74
+   |
+42 |     pub fn read_file(p: impl AsRef<std::path::Path>) -> Result<Snapshot, std::io::Error> {
+   |                                                                          ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:43:20
+   |
+43 |         Self::read(std::fs::File::open(p)?)
+   |                    ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:47:33
+   |
+47 |     pub fn write(&self, w: impl std::io::Write) -> Result<(), std::io::Error> {
+   |                                 ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:47:63
+   |
+47 |     pub fn write(&self, w: impl std::io::Write) -> Result<(), std::io::Error> {
+   |                                                               ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:52:44
+   |
+52 |     pub fn write_file(&self, p: impl AsRef<std::path::Path>) -> Result<(), std::io::Error> {
+   |                                            ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:52:76
+   |
+52 |     pub fn write_file(&self, p: impl AsRef<std::path::Path>) -> Result<(), std::io::Error> {
+   |                                                                            ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:56:17
+   |
+56 |                 std::fs::create_dir_all(dir)?;
+   |                 ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:59:20
+   |
+59 |         self.write(std::fs::File::create(p)?)
+   |                    ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:69:25
+   |
+69 |     pub fn read(r: impl std::io::Read) -> Result<EventsSnapshot, std::io::Error> {
+   |                         ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:69:66
+   |
+69 |     pub fn read(r: impl std::io::Read) -> Result<EventsSnapshot, std::io::Error> {
+   |                                                                  ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:74:36
+   |
+74 |     pub fn read_file(p: impl AsRef<std::path::Path>) -> Result<EventsSnapshot, std::io::Error> {
+   |                                    ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:74:80
+   |
+74 |     pub fn read_file(p: impl AsRef<std::path::Path>) -> Result<EventsSnapshot, std::io::Error> {
+   |                                                                                ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:75:20
+   |
+75 |         Self::read(std::fs::File::open(p)?)
+   |                    ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:79:33
+   |
+79 |     pub fn write(&self, w: impl std::io::Write) -> Result<(), std::io::Error> {
+   |                                 ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:79:63
+   |
+79 |     pub fn write(&self, w: impl std::io::Write) -> Result<(), std::io::Error> {
+   |                                                               ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:84:44
+   |
+84 |     pub fn write_file(&self, p: impl AsRef<std::path::Path>) -> Result<(), std::io::Error> {
+   |                                            ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:84:76
+   |
+84 |     pub fn write_file(&self, p: impl AsRef<std::path::Path>) -> Result<(), std::io::Error> {
+   |                                                                            ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:88:17
+   |
+88 |                 std::fs::create_dir_all(dir)?;
+   |                 ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:91:20
+   |
+91 |         self.write(std::fs::File::create(p)?)
+   |                    ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: could not find `events` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:102:33
+    |
+102 | impl From<crate::env::internal::events::HostEvent> for EventSnapshot {
+    |                                 ^^^^^^ could not find `events` in `internal`
+
+error[E0433]: failed to resolve: could not find `events` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:103:38
+    |
+103 |     fn from(v: crate::env::internal::events::HostEvent) -> Self {
+    |                                      ^^^^^^ could not find `events` in `internal`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:119:25
+    |
+119 |     pub fn read(r: impl std::io::Read) -> Result<AuthSnapshot, std::io::Error> {
+    |                         ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:119:64
+    |
+119 |     pub fn read(r: impl std::io::Read) -> Result<AuthSnapshot, std::io::Error> {
+    |                                                                ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:124:36
+    |
+124 |     pub fn read_file(p: impl AsRef<std::path::Path>) -> Result<AuthSnapshot, std::io::Error> {
+    |                                    ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:124:78
+    |
+124 |     pub fn read_file(p: impl AsRef<std::path::Path>) -> Result<AuthSnapshot, std::io::Error> {
+    |                                                                              ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:125:20
+    |
+125 |         Self::read(std::fs::File::open(p)?)
+    |                    ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:129:33
+    |
+129 |     pub fn write(&self, w: impl std::io::Write) -> Result<(), std::io::Error> {
+    |                                 ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:129:63
+    |
+129 |     pub fn write(&self, w: impl std::io::Write) -> Result<(), std::io::Error> {
+    |                                                               ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:134:44
+    |
+134 |     pub fn write_file(&self, p: impl AsRef<std::path::Path>) -> Result<(), std::io::Error> {
+    |                                            ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:134:76
+    |
+134 |     pub fn write_file(&self, p: impl AsRef<std::path::Path>) -> Result<(), std::io::Error> {
+    |                                                                            ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:138:17
+    |
+138 |                 std::fs::create_dir_all(dir)?;
+    |                 ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:141:20
+    |
+141 |         self.write(std::fs::File::create(p)?)
+    |                    ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:163:25
+    |
+163 |     pub fn read(r: impl std::io::Read) -> Result<Generators, std::io::Error> {
+    |                         ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:163:62
+    |
+163 |     pub fn read(r: impl std::io::Read) -> Result<Generators, std::io::Error> {
+    |                                                              ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:168:36
+    |
+168 |     pub fn read_file(p: impl AsRef<std::path::Path>) -> Result<Generators, std::io::Error> {
+    |                                    ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:168:76
+    |
+168 |     pub fn read_file(p: impl AsRef<std::path::Path>) -> Result<Generators, std::io::Error> {
+    |                                                                            ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:169:20
+    |
+169 |         Self::read(std::fs::File::open(p)?)
+    |                    ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:173:33
+    |
+173 |     pub fn write(&self, w: impl std::io::Write) -> Result<(), std::io::Error> {
+    |                                 ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:173:63
+    |
+173 |     pub fn write(&self, w: impl std::io::Write) -> Result<(), std::io::Error> {
+    |                                                               ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:178:44
+    |
+178 |     pub fn write_file(&self, p: impl AsRef<std::path::Path>) -> Result<(), std::io::Error> {
+    |                                            ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:178:76
+    |
+178 |     pub fn write_file(&self, p: impl AsRef<std::path::Path>) -> Result<(), std::io::Error> {
+    |                                                                            ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:182:17
+    |
+182 |                 std::fs::create_dir_all(dir)?;
+    |                 ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:185:20
+    |
+185 |         self.write(std::fs::File::create(p)?)
+    |                    ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: could not find `budget` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:292:56
+    |
+292 |     pub struct Budget(pub(crate) crate::env::internal::budget::Budget);
+    |                                                        ^^^^^^ could not find `budget` in `internal`
+
+error[E0433]: failed to resolve: could not find `budget` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:307:52
+    |
+307 |         pub(crate) fn new(b: crate::env::internal::budget::Budget) -> Self {
+    |                                                    ^^^^^^ could not find `budget` in `internal`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:453:21
+    |
+453 |                     soroban_env_host::budget::AsBudget::as_budget(self.env.host()),
+    |                     ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+    |
+help: there is a crate or module with a similar name
+    |
+453 -                     soroban_env_host::budget::AsBudget::as_budget(self.env.host()),
+453 +                     soroban_env_guest::budget::AsBudget::as_budget(self.env.host()),
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:502:25
+    |
+502 |                         soroban_env_host::budget::AsBudget::as_budget(self.env.host()),
+    |                         ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+    |
+help: there is a crate or module with a similar name
+    |
+502 -                         soroban_env_host::budget::AsBudget::as_budget(self.env.host()),
+502 +                         soroban_env_guest::budget::AsBudget::as_budget(self.env.host()),
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:516:21
+    |
+516 |                     soroban_env_host::budget::AsBudget::as_budget(self.env.host()),
+    |                     ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+    |
+help: there is a crate or module with a similar name
+    |
+516 -                     soroban_env_host::budget::AsBudget::as_budget(self.env.host()),
+516 +                     soroban_env_guest::budget::AsBudget::as_budget(self.env.host()),
+    |
+
+error[E0412]: cannot find type `Host` in module `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:482:38
+    |
+482 |     pub fn host(&self) -> &internal::Host {
+    |                                      ^^^^ not found in `internal`
+
+error[E0422]: cannot find struct, variant or union type `LedgerInfo` in module `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:506:30
+    |
+506 |         let info = internal::LedgerInfo {
+    |                              ^^^^^^^^^^ not found in `internal`
+
+error[E0412]: cannot find type `LedgerInfo` in module `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:530:32
+    |
+530 |         ledger_info: internal::LedgerInfo,
+    |                                ^^^^^^^^^^ not found in `internal`
+
+error[E0433]: failed to resolve: could not find `storage` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:533:33
+    |
+533 |         let storage = internal::storage::Storage::with_recording_footprint(recording_footprint);
+    |                                 ^^^^^^^ could not find `storage` in `internal`
+    |
+help: consider importing this struct
+    |
+1   + use crate::storage::Storage;
+    |
+help: if you import `Storage`, refer to it directly
+    |
+533 -         let storage = internal::storage::Storage::with_recording_footprint(recording_footprint);
+533 +         let storage = Storage::with_recording_footprint(recording_footprint);
+    |
+
+error[E0433]: failed to resolve: could not find `budget` in `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:534:32
+    |
+534 |         let budget = internal::budget::Budget::default();
+    |                                ^^^^^^ could not find `budget` in `internal`
+    |
+help: consider importing this struct
+    |
+1   + use crate::testutils::budget::Budget;
+    |
+help: if you import `Budget`, refer to it directly
+    |
+534 -         let budget = internal::budget::Budget::default();
+534 +         let budget = Budget::default();
+    |
+
+error[E0405]: cannot find trait `ContractFunctionSet` in module `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:617:48
+    |
+617 |         impl<T: ContractFunctionSet> internal::ContractFunctionSet for InternalContractFunctionSet<T> {
+    |                                                ^^^^^^^^^^^^^^^^^^^ not found in `internal`
+    |
+help: consider importing this trait
+    |
+1   + use crate::testutils::ContractFunctionSet;
+    |
+help: if you import `ContractFunctionSet`, refer to it directly
+    |
+617 -         impl<T: ContractFunctionSet> internal::ContractFunctionSet for InternalContractFunctionSet<T> {
+617 +         impl<T: ContractFunctionSet> ContractFunctionSet for InternalContractFunctionSet<T> {
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:894:24
+    |
+894 |             .collect::<std::vec::Vec<_>>();
+    |                        ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+1   + use crate::vec;
+    |
+help: if you import `vec`, refer to it directly
+    |
+894 -             .collect::<std::vec::Vec<_>>();
+894 +             .collect::<vec::Vec<_>>();
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1092:28
+     |
+1092 |     pub fn auths(&self) -> std::vec::Vec<(Address, AuthorizedInvocation)> {
+     |                            ^^^ use of unresolved module or unlinked crate `std`
+     |
+     = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+     |
+1    + use crate::vec;
+     |
+help: if you import `vec`, refer to it directly
+     |
+1092 -     pub fn auths(&self) -> std::vec::Vec<(Address, AuthorizedInvocation)> {
+1092 +     pub fn auths(&self) -> vec::Vec<(Address, AuthorizedInvocation)> {
+     |
+
+error[E0412]: cannot find type `String` in this scope
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1393:11
+     |
+1393 |     name: String,
+     |           ^^^^^^ not found in this scope
+     |
+help: consider importing this struct through its public re-export
+     |
+1    + use crate::String;
+     |
+
+error[E0425]: cannot find value `LAST_TEST_SNAPSHOT` in this scope
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:1447:27
+     |
+1447 |         let file_number = LAST_TEST_SNAPSHOT.with_borrow_mut(|l| {
+     |                           ^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LedgerInfo` in module `internal`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/ledger.rs:179:33
+    |
+179 |         F: FnMut(&mut internal::LedgerInfo),
+    |                                 ^^^^^^^^^^ not found in `internal`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/logs.rs:144:22
+    |
+144 |     fn all(&self) -> std::vec::Vec<String> {
+    |                      ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+4   + use crate::vec;
+    |
+help: if you import `vec`, refer to it directly
+    |
+144 -     fn all(&self) -> std::vec::Vec<String> {
+144 +     fn all(&self) -> vec::Vec<String> {
+    |
+
+error[E0412]: cannot find type `String` in this scope
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/logs.rs:144:36
+    |
+144 |     fn all(&self) -> std::vec::Vec<String> {
+    |                                    ^^^^^^ not found in this scope
+    |
+help: consider importing this struct through its public re-export
+    |
+4   + use crate::String;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/logs.rs:164:24
+    |
+164 |             .collect::<std::vec::Vec<_>>()
+    |                        ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+4   + use crate::vec;
+    |
+help: if you import `vec`, refer to it directly
+    |
+164 -             .collect::<std::vec::Vec<_>>()
+164 +             .collect::<vec::Vec<_>>()
+    |
+
+error[E0412]: cannot find type `Box` in this scope
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:1118:13
+     |
+1118 |         Val(Box<<Option<Val> as SorobanArbitrary>::Prototype>),
+     |             ^^^ not found in this scope
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+    --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/arbitrary.rs:1261:41
+     |
+1261 |         call_with_suppressed_panic_hook(std::panic::AssertUnwindSafe(f))
+     |                                         ^^^ use of unresolved module or unlinked crate `std`
+     |
+     = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+     |
+1216 +     use core::panic;
+     |
+help: if you import `panic`, refer to it directly
+     |
+1261 -         call_with_suppressed_panic_hook(std::panic::AssertUnwindSafe(f))
+1261 +         call_with_suppressed_panic_hook(panic::AssertUnwindSafe(f))
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:20:23
+   |
+20 |     pub enum Error<E: std::error::Error> {
+   |                       ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing one of these modules
+   |
+16 +     use crate::error;
+   |
+16 +     use core::error;
+   |
+help: if you import `error`, refer to it directly
+   |
+20 -     pub enum Error<E: std::error::Error> {
+20 +     pub enum Error<E: error::Error> {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:26:32
+   |
+26 |     impl<E: std::error::Error> std::error::Error for Error<E> {
+   |                                ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing one of these modules
+   |
+16 +     use crate::error;
+   |
+16 +     use core::error;
+   |
+help: if you import `error`, refer to it directly
+   |
+26 -     impl<E: std::error::Error> std::error::Error for Error<E> {
+26 +     impl<E: std::error::Error> error::Error for Error<E> {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:26:13
+   |
+26 |     impl<E: std::error::Error> std::error::Error for Error<E> {
+   |             ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing one of these modules
+   |
+16 +     use crate::error;
+   |
+16 +     use core::error;
+   |
+help: if you import `error`, refer to it directly
+   |
+26 -     impl<E: std::error::Error> std::error::Error for Error<E> {
+26 +     impl<E: error::Error> std::error::Error for Error<E> {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:28:42
+   |
+28 |         fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+   |                                          ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing one of these modules
+   |
+16 +     use crate::error;
+   |
+16 +     use core::error;
+   |
+help: if you import `error`, refer to it directly
+   |
+28 -         fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+28 +         fn source(&self) -> Option<&(dyn error::Error + 'static)> {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:37:32
+   |
+37 |     impl<E: std::error::Error> std::fmt::Display for Error<E> {
+   |                                ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+16 +     use core::fmt;
+   |
+help: if you import `fmt`, refer to it directly
+   |
+37 -     impl<E: std::error::Error> std::fmt::Display for Error<E> {
+37 +     impl<E: std::error::Error> fmt::Display for Error<E> {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:37:13
+   |
+37 |     impl<E: std::error::Error> std::fmt::Display for Error<E> {
+   |             ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing one of these modules
+   |
+16 +     use crate::error;
+   |
+16 +     use core::error;
+   |
+help: if you import `error`, refer to it directly
+   |
+37 -     impl<E: std::error::Error> std::fmt::Display for Error<E> {
+37 +     impl<E: error::Error> std::fmt::Display for Error<E> {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:38:31
+   |
+38 |         fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+   |                               ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+16 +     use core::fmt;
+   |
+help: if you import `fmt`, refer to it directly
+   |
+38 -         fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+38 +         fn fmt(&self, f: &mut fmt::Formatter) -> std::fmt::Result {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:38:55
+   |
+38 |         fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+   |                                                       ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+16 +     use core::fmt;
+   |
+help: if you import `fmt`, refer to it directly
+   |
+38 -         fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+38 +         fn fmt(&self, f: &mut std::fmt::Formatter) -> fmt::Result {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:47:13
+   |
+47 |     impl<E: std::error::Error> From<xdr::Error> for Error<E> {
+   |             ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing one of these modules
+   |
+16 +     use crate::error;
+   |
+16 +     use core::error;
+   |
+help: if you import `error`, refer to it directly
+   |
+47 -     impl<E: std::error::Error> From<xdr::Error> for Error<E> {
+47 +     impl<E: error::Error> From<xdr::Error> for Error<E> {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:53:13
+   |
+53 |     impl<E: std::error::Error> From<ed25519_dalek::SignatureError> for Error<E> {
+   |             ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing one of these modules
+   |
+16 +     use crate::error;
+   |
+16 +     use core::error;
+   |
+help: if you import `error`, refer to it directly
+   |
+53 -     impl<E: std::error::Error> From<ed25519_dalek::SignatureError> for Error<E> {
+53 +     impl<E: error::Error> From<ed25519_dalek::SignatureError> for Error<E> {
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:65:44
+   |
+65 |         <M as TryInto<xdr::ScVal>>::Error: std::error::Error,
+   |                                            ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing one of these modules
+   |
+16 +     use crate::error;
+   |
+16 +     use core::error;
+   |
+help: if you import `error`, refer to it directly
+   |
+65 -         <M as TryInto<xdr::ScVal>>::Error: std::error::Error,
+65 +         <M as TryInto<xdr::ScVal>>::Error: error::Error,
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `Vec`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:70:27
+   |
+70 |             let mut buf = Vec::<u8>::new();
+   |                           ^^^ use of undeclared type `Vec`
+   |
+help: consider importing this struct through its public re-export
+   |
+16 +     use crate::Vec;
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/mock_auth.rs:64:28
+   |
+64 |                 .collect::<std::vec::Vec<_>>()
+   |                            ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+3  + use crate::vec;
+   |
+help: if you import `vec`, refer to it directly
+   |
+64 -                 .collect::<std::vec::Vec<_>>()
+64 +                 .collect::<vec::Vec<_>>()
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/mock_auth.rs:88:26
+   |
+88 |     pub sub_invocations: std::vec::Vec<AuthorizedInvocation>,
+   |                          ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+3  + use crate::vec;
+   |
+help: if you import `vec`, refer to it directly
+   |
+88 -     pub sub_invocations: std::vec::Vec<AuthorizedInvocation>,
+88 +     pub sub_invocations: vec::Vec<AuthorizedInvocation>,
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:65:31
+   |
+65 | pub struct EventsSnapshot(pub std::vec::Vec<EventSnapshot>);
+   |                               ^^^ use of unresolved module or unlinked crate `std`
+   |
+   = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+9  + use crate::vec;
+   |
+help: if you import `vec`, refer to it directly
+   |
+65 - pub struct EventsSnapshot(pub std::vec::Vec<EventSnapshot>);
+65 + pub struct EventsSnapshot(pub vec::Vec<EventSnapshot>);
+   |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:114:9
+    |
+114 |     pub std::vec::Vec<std::vec::Vec<(xdr::ScAddress, xdr::SorobanAuthorizedInvocation)>>,
+    |         ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+9   + use crate::vec;
+    |
+help: if you import `vec`, refer to it directly
+    |
+114 -     pub std::vec::Vec<std::vec::Vec<(xdr::ScAddress, xdr::SorobanAuthorizedInvocation)>>,
+114 +     pub vec::Vec<std::vec::Vec<(xdr::ScAddress, xdr::SorobanAuthorizedInvocation)>>,
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:114:23
+    |
+114 |     pub std::vec::Vec<std::vec::Vec<(xdr::ScAddress, xdr::SorobanAuthorizedInvocation)>>,
+    |                       ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+9   + use crate::vec;
+    |
+help: if you import `vec`, refer to it directly
+    |
+114 -     pub std::vec::Vec<std::vec::Vec<(xdr::ScAddress, xdr::SorobanAuthorizedInvocation)>>,
+114 +     pub std::vec::Vec<vec::Vec<(xdr::ScAddress, xdr::SorobanAuthorizedInvocation)>>,
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:377:22
+    |
+377 |     fn all(&self) -> std::vec::Vec<String>;
+    |                      ^^^ use of unresolved module or unlinked crate `std`
+    |
+    = help: if you wanted to use a crate named `std`, use `cargo add std` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+9   + use crate::vec;
+    |
+help: if you import `vec`, refer to it directly
+    |
+377 -     fn all(&self) -> std::vec::Vec<String>;
+377 +     fn all(&self) -> vec::Vec<String>;
+    |
+
+error[E0412]: cannot find type `String` in this scope
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:377:36
+    |
+377 |     fn all(&self) -> std::vec::Vec<String>;
+    |                                    ^^^^^^ not found in this scope
+    |
+help: consider importing this struct through its public re-export
+    |
+9   + use crate::String;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `soroban_env_host`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/env.rs:499:70
+    |
+499 |             ) -> Result<Option<(Rc<xdr::LedgerEntry>, Option<u32>)>, soroban_env_host::HostError>
+    |                                                                      ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `soroban_env_host`
+    |
+help: there is a crate or module with a similar name
+    |
+499 -             ) -> Result<Option<(Rc<xdr::LedgerEntry>, Option<u32>)>, soroban_env_host::HostError>
+499 +             ) -> Result<Option<(Rc<xdr::LedgerEntry>, Option<u32>)>, soroban_env_guest::HostError>
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ed25519_dalek`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:22:31
+   |
+22 |         Ed25519SignatureError(ed25519_dalek::SignatureError),
+   |                               ^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ed25519_dalek`
+   |
+   = help: if you wanted to use a crate named `ed25519_dalek`, use `cargo add ed25519_dalek` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ed25519_dalek`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:53:37
+   |
+53 |     impl<E: std::error::Error> From<ed25519_dalek::SignatureError> for Error<E> {
+   |                                     ^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ed25519_dalek`
+   |
+   = help: if you wanted to use a crate named `ed25519_dalek`, use `cargo add ed25519_dalek` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ed25519_dalek`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:54:20
+   |
+54 |         fn from(e: ed25519_dalek::SignatureError) -> Self {
+   |                    ^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ed25519_dalek`
+   |
+   = help: if you wanted to use a crate named `ed25519_dalek`, use `cargo add ed25519_dalek` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ed25519_dalek`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:63:12
+   |
+63 |         S: ed25519_dalek::Signer<ed25519_dalek::Signature>,
+   |            ^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ed25519_dalek`
+   |
+   = help: if you wanted to use a crate named `ed25519_dalek`, use `cargo add ed25519_dalek` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ed25519_dalek`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils/sign.rs:63:34
+   |
+63 |         S: ed25519_dalek::Signer<ed25519_dalek::Signature>,
+   |                                  ^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ed25519_dalek`
+   |
+   = help: if you wanted to use a crate named `ed25519_dalek`, use `cargo add ed25519_dalek` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde_json`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:38:12
+   |
+38 |         Ok(serde_json::from_reader::<_, Snapshot>(r)?)
+   |            ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+   |
+   = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde_json`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:48:12
+   |
+48 |         Ok(serde_json::to_writer_pretty(w, self)?)
+   |            ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+   |
+   = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde_json`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:70:12
+   |
+70 |         Ok(serde_json::from_reader::<_, EventsSnapshot>(r)?)
+   |            ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+   |
+   = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde_json`
+  --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:80:12
+   |
+80 |         Ok(serde_json::to_writer_pretty(w, self)?)
+   |            ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+   |
+   = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde_json`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:120:12
+    |
+120 |         Ok(serde_json::from_reader::<_, AuthSnapshot>(r)?)
+    |            ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+    |
+    = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde_json`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:130:12
+    |
+130 |         Ok(serde_json::to_writer_pretty(w, self)?)
+    |            ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+    |
+    = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde_json`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:164:12
+    |
+164 |         Ok(serde_json::from_reader::<_, Generators>(r)?)
+    |            ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+    |
+    = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `serde_json`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:174:12
+    |
+174 |         Ok(serde_json::to_writer_pretty(w, self)?)
+    |            ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+    |
+    = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `rand`
+   --> index.crates.io-1949cf8c6b5b557f/soroban-sdk-21.7.7/src/testutils.rs:396:5
+    |
+396 |     rand::thread_rng().fill_bytes(&mut arr);
+    |     ^^^^ use of unresolved module or unlinked crate `rand`
+    |
+    = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0405, E0407, E0412, E0422, E0425, E0432, E0433, E0463.
+For more information about an error, try `rustc --explain E0405`.
+error: could not compile `soroban-sdk` (lib) due to 159 previous errors
+❌ error: exit status exit status: 101

@@ -45,7 +45,7 @@ timely/
 │   │   └── lib.rs                 # Full contract implementation + unit tests
 │   └── Cargo.toml                 # Rust dependencies (soroban-sdk = "21.0.0")
 │
-├── frontend/                      # Next.js 14 App Router frontend
+├──                       # Next.js 14 App Router frontend
 │   ├── app/
 │   │   ├── layout.tsx             # Root layout with fonts and global CSS
 │   │   ├── page.tsx               # Main page wiring WalletConnect + MainFeature
@@ -119,12 +119,12 @@ CXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 **Copy this value** — you will paste it into `.env.local` in Step 5.
 
 > The contract is now live on Stellar Testnet. You can verify it at:
-> https://stellar.expert/explorer/testnet/contract/YOUR_CONTRACT_ID
+> https://stellar.expert/explorer/testnet/contract/CBYT6L7A5EYCYZAPMPJNZQFBZYISYTQH6AK2X4ENGONT37CJN3PDYLNQ
 
 ## Step 4 — Install Frontend Dependencies
 
 ```bash
-cd ../frontend
+frontend
 npm install
 ```
 
